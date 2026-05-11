@@ -1,0 +1,19 @@
+{
+  "name": "logic-pro-producer",
+  "version": "0.1.0",
+  "description": "Disciplined record-finishing system for Logic Pro 10.7.4. Judgment-first: knowledge, audio analysis, reference comparison, and exact production/mix/master recommendations. Scaffolded for future local Logic control via MCP and supported third-party plugin UI operation.",
+  "author": {
+    "name": "hesterthepirate",
+    "url": "https://github.com/hesterthepirate"
+  },
+  "homepage": "https://github.com/hesterthepirate/logic-pro-producer",
+  "license": "MIT",
+  "keywords": [
+    "logic-pro",
+    "music-production",
+    "mixing",
+    "mastering",
+    "audio-analysis",
+    "claude-code"
+  ]
+}

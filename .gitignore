@@ -1,0 +1,37 @@
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.python-version
+
+# Local working files
+/sessions/
+/bounces/
+/references/private/
+*.wav
+*.aif
+*.aiff
+*.mp3
+*.m4a
+*.flac
+!scripts/test_assets/**
+
+# Logic project bundles
+*.logicx
+*.logic
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+# Local config
+.env
+.env.local
+config.local.json
