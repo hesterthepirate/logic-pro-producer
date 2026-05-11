@@ -19,42 +19,43 @@ References beat guesswork. This pass loudness-matches your mix to commercial tar
 3. Run the `mix-engineer` agent to interpret results.
 4. Output diagnosis + a short list of concrete mix moves to apply before Pass 6.
 
-## Output format
+## Output structure (mandatory)
 
-### Loudness reality check
-- Current mix: LUFS-I, LRA, dBTP.
-- References: same metrics.
-- Loudness gap. Mix-matched values used for comparison.
+Use the canonical 6-section block. Section names exact. Section order fixed.
 
-### Tonal balance delta (loudness-matched)
-For each band, state: mix vs. ref delta in dB, and verdict.
-- Sub (20–60 Hz): __ dB. (too much / too little / good).
-- Low (60–120 Hz): __ dB.
-- Low-mid (120–400 Hz): __ dB. ← mud zone.
-- Mid (400 Hz – 2 kHz): __ dB. ← presence/honk zone.
-- High-mid (2–8 kHz): __ dB. ← bite/snare/vocal crack.
-- Air (8–20 kHz): __ dB. ← top polish, hat cymbals.
+This command's body **IS** the Reference delta section — the other canonical sections frame it.
 
-### Dynamics
-- Crest factor mix vs. ref. If much lower (more compressed), say so. If much higher, say so.
-- Transient impact: kick + snare body vs. ref. Are your transients buried by glue comp?
+### Diagnosis
+- **Loudness reality**: LUFS-I, LRA, dBTP for mix and refs. Loudness gap. Matched values used for comparison.
+- **Loudness-matched 5-band tonal tilt delta** (sub / low / low-mid / mid / high-mid / air): mix − ref average in dB per band.
+- **Dynamics**: crest factor delta. LRA delta.
+- **Stereo**: M/S ratio per band — where is the mix narrower / wider than refs?
+- **Vocal placement**: 2–4 kHz energy delta vs. refs; sibilance band (5–10k) comparison.
 
-### Stereo image
-- Mid/side balance.
-- Where is the mix narrower than ref? Where wider?
-- Mono compatibility check.
+### Root cause
+For each significant delta, name the layer responsible: **mix EQ / mix dynamics / mix automation / mix vocal placement / pre-master gain / unfixable in mix (re-record)**. Don't blame the master if the gap is a mix issue.
 
-### Vocal placement (subjective + spectral cue)
-- Mix vocal 2k–4k region energy vs. ref. Buried, forward, or matched?
-- Vocal sibilance band (5–10k) — harsher or smoother than ref?
+### Exact moves
+**Top 3 fixes only**, ranked by leverage. Specific (plugin, parameter, target track, value). Not a 10-item shopping list. Example:
+1. Pull 220 Hz down 2 dB on the music bus — clears the vocal.
+2. Vocal bus +1.5 dB ride on hooks, +0.5 dB elsewhere — sits 1.5 dB behind ref average currently.
+3. Air shelf at 12 kHz +1.5 dB on mix bus — ref has more presence above 10k.
 
-### Top 3 fixes
-The most leveraged moves only, ranked:
-1. (e.g., "Pull 220 Hz down 2 dB on the music bus — clears the vocal.")
-2. (e.g., "Vocal bus +1.5 dB ride during hooks, +0.5 dB everywhere — vocal sits 1.5 dB behind ref average.")
-3. (e.g., "Air shelf at 12 kHz +1.5 dB on mix bus — ref has more presence above 10k.")
+### Risk notes
+- **Loudness-match before judging.** Louder always sounds subjectively "better."
+- References are signals, not templates. Every record has its own signature.
+- If reference is mastered and yours isn't, mark that — explains roughly half of any delta.
+- Don't widen the low end. Don't chase a reference's exact tilt — fix the largest gaps, leave the small ones.
 
-Avoid 10-item shopping lists. Pick the 3 highest-leverage moves.
+### Reference delta
+See Diagnosis above. Headline summary:
+- **Biggest tonal gap**: [band] [+/− dB].
+- **Dynamics**: more compressed / less compressed than refs by [X dB].
+- **Stereo**: [band] narrower / wider than refs.
+- **Vocal**: matched / buried by [X dB] / forward by [X dB].
+
+### Next pass
+"Apply the top 3 fixes. Loop back to `/lp-static-mix` or `/lp-automation`. When deltas are within ±2 dB across bands and vocal placement is matched, move to `/lp-master-prep`."
 
 ## Rules
 

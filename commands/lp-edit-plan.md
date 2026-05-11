@@ -14,47 +14,37 @@ Source-first. Mixing bad recordings produces well-polished bad records. This pas
 3. Load the `logic-pro-operations` skill for Flex Time, Flex Pitch, comping, strip silence, fades.
 4. Produce a numbered worksheet of edit moves.
 
-## Output format
+## Output structure (mandatory)
 
-### Lead vocal
-For each take/comp:
-1. Comp call: which take wins each phrase. If multiple takes given, say bar/beat boundaries.
-2. Timing: phrases or syllables that need Flex Time. Be specific: "verse 1 bar 3 beat 4, 'love' rushes by ~40ms".
-3. Pitch: phrases that need correction. Restraint default. Note any phrase where character should be preserved.
-4. Breaths: which to keep (musical, supports phrase), which to attenuate (-6 to -12 dB), which to delete (between phrases, no musical purpose).
-5. Clicks / mouth noise / handling noise: locations.
-6. Pops / plosives: locations + recommendation (de-plosive, clip gain dip 80Hz, or re-record).
-7. Sibilance hotspots (frequency + bar/beat) for later de-essing in mix.
+Use the canonical 6-section block. Section names exact. Section order fixed.
 
-### Doubles, harmonies, ad-libs
-- Tightness: align to lead within ±10ms? Or keep loose deliberately?
-- Pitch alignment to lead.
-- Levels of dirt to keep (texture vs. noise).
+### Diagnosis
+Source-state audit across the relevant domains:
+- **Lead vocal** — comp coverage, timing issues, pitch issues, breaths, clicks/mouth noise, pops/plosives, sibilance hotspots (frequency + bar/beat).
+- **Doubles, harmonies, ad-libs** — tightness vs. lead, pitch drift, texture decisions (dirt to keep vs. clean).
+- **Drums (if multitrack)** — phase between kick in/out & snare top/bot, bleed, transient cleanup, sample-replacement candidates.
+- **Bass / 808** — key tuning, sub vs. kick conflicts, DI/amp blend.
+- **Session state** — track names, colors, stacks, markers, project alternatives.
 
-### Drums (if multitrack)
-- Phase between kick in/out, snare top/bot.
-- Bleed: gate vs. clip gain vs. leave.
-- Transient cleanup, sample replacement candidates (kick body? snare crack?).
-- Crash/cymbal placement clean-up.
+### Root cause
+Categorize each issue as **fixable in editing** vs. **requires re-recording**. Source-quality flags get an explicit re-track recommendation here.
 
-### Bass / 808
-- Tuning check vs. key.
-- Sub conflicts with kick (sidechain? clip gain? key change?).
-- DI vs. amp blend decisions (if both exist).
+### Exact moves
+The editor's worksheet — numbered, executable in Logic. Bar/beat or timecode per move. Group by domain (lead vocal → backing vocals → drums → bass → session organization). For session organization: rename map, color map, stack structure, markers, target Project Alternative name (`EDITED_<date>`).
 
-### Session organization (do these before mixing)
-- Rename: every track in plain English ("LEAD VOX", "VOX DBL L", "VOX AD-LIB 3", not "Audio 14").
-- Color: vocals one color family, drums another, music another.
-- Track stacks: Vocals (Lead, Doubles, Harmonies, Ad-libs), Drums (Kick, Snare, Hats, Perc, Room), Bass, Music.
-- Markers: Intro / V1 / Pre / Hook / V2 / Bridge / Hook / Outro with bar numbers.
-- Save a versioned project alternative: `File > Project Alternatives > New Alternative...` named `EDITED_<date>`.
+### Risk notes
+- Save Project Alternative before destructive moves.
+- Pitch-correction restraint — preserve character. Don't snap slides, scoops, intentional bends.
+- Energy match at comp junctions — don't cut from a shouted take into a whispered take mid-syllable.
+- Musical breaths stay. Only attenuate or delete what doesn't serve.
 
-### Source-quality flags (escalate before continuing)
-List any take that, in your judgment, should be re-recorded rather than fixed. Examples:
-- Vocal performance falls apart in delivery, not just tuning.
-- Acoustic guitar recorded with wrong mic placement (boomy or phasey unfixable).
-- DI bass clipped at source.
-If any flagged, recommend a re-record session before continuing the workflow.
+### Reference delta
+Generally **N/A** at this pass — edit decisions are source-quality driven, not reference-driven. Exception: if a stylistic reference dictates a specific feel (e.g., tight grid vs. loose pocket), note it here.
+
+### Next pass
+One sentence:
+- "Move to `/lp-static-mix`."
+- "Stop. Re-record [specific] before continuing."
 
 ## Rules
 

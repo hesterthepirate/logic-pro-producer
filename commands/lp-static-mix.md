@@ -15,63 +15,44 @@ Build the foundation. **No automation in this pass.** If the static mix doesn't 
 4. Lock the active genre profile (ask user if ambiguous).
 5. Output a channel-strip-by-channel-strip plan, plus bus routing.
 
-## Output format
+## Output structure (mandatory)
 
-### 0. Pre-flight
-- Confirm Project Alternative saved as `STATIC_MIX_v1_<date>`.
-- Confirm gain staging: every track peaks roughly −12 to −6 dBFS at input. Master not clipping.
-- Confirm reference imported, gain-matched, A/B ready (Logic: bring reference in on a stereo track, route to a separate output bus or use a reference plugin — `scripts/reference_compare.py` will help with loudness match).
+Use the canonical 6-section block. Section names exact. Section order fixed.
 
-### 1. Bus / aux structure
-Lay out the routing tree explicitly:
-- VOX BUS (Lead, Doubles, Harmonies, Ad-libs feed in)
-  - Optional: LEAD VOX BUS separate from DBL/HARM BUS
-- DRUM BUS (Kick, Snare, Hats, Perc, Room)
-- MUSIC BUS (Synths, Keys, Guitar)
-- BASS BUS (Sub + Bass)
-- FX BUSES: PLATE (vocal short verb), HALL (vocal long verb), SLAP (vocal delay), DRUM ROOM
-- MIX BUS / MASTER
+### Diagnosis
+- **Pre-flight**: Project Alternative `STATIC_MIX_v1_<date>` saved; gain stage verified (track peaks −12 to −6 dBFS, master not clipping); reference imported and gain-matched.
+- **Current mix state** in the active genre profile (`skills/mix-engineering/genre-targets.md`): what's working, what's missing across the pillars (vocal placement / low-end / top-end / ambience / stereo / transients / loudness feel).
 
-Send levels start at unity, adjust by ear.
+### Root cause
+Which of the genre target's pillars the current mix fails or hits. Source-layer issues that bleed into mix get flagged and escalated back to `/lp-edit-plan` — do not paper over source problems with plugins.
 
-### 2. Channel strips — per track
-For each significant track, give:
-- Trim / clip gain (any inputs to balance).
-- HPF (frequency + slope) and LPF (only if needed).
-- Subtractive EQ (1–3 cuts max with Q + dB + reason).
-- Additive EQ (1–2 boosts max if any — most tracks shouldn't need adds in a static mix).
-- Compression (ratio, attack, release, threshold target, GR target) — note *what kind* of comp logically (slow opto for vocal level, fast FET for vocal grab, glue bus comp, etc.).
-- De-essing if vocal (frequency band, mode, GR target).
-- Saturation if any (subtle harmonic addition, not "more compressor").
-- Pan position.
-- Fader target relative to lead vocal at 0 dB reference (e.g., "kick −2, snare −3, hats −10, lead vocal 0, doubles −4, harmonies −7").
+### Exact moves
+Channel-strip-by-channel-strip plan, plus bus routing tree. For each significant track:
+1. Trim / clip gain.
+2. HPF (freq + slope), LPF only if needed.
+3. Subtractive EQ (1–3 cuts max, Q + dB + reason).
+4. Additive EQ (1–2 boosts max).
+5. Compression — type (opto/FET/VCA), ratio, attack, release, GR target.
+6. De-essing (vocal only) — band, mode, GR target.
+7. Saturation (subtle, justify).
+8. Pan + fader (relative to lead vocal at 0 dB reference).
 
-### 3. Bus processing
-- DRUM BUS: glue comp (slow, 2:1 ratio, ~1–2 dB GR), light saturation, optional bus EQ tilt.
-- VOX BUS: parallel compression aux (fast crushed return blended in), light bus tone shaping.
-- MIX BUS: glue (1.5:1 to 2:1, ~1 dB GR), broadband tone shaping if needed. **No master limiter in this pass.**
+Plus bus processing (drum glue, vocal bus, mix bus glue — **no master limiter**), send levels (plate / hall / slap / drum room with predelays), routing tree.
 
-### 4. Sends
-- Vocal → plate (short, hook lift), hall (long, vibe), slap (1/8 dotted typical).
-- Pre/post fader rules per send.
-- Predelay values for verbs.
+Justify every plugin: punch / control / intimacy / width / glue / translation / impact.
 
-### 5. Mono / phase check
-- Sum-to-mono check: anything disappearing?
-- Phase relationships on multi-mic'd sources (drums, doubled DI/amp).
+### Risk notes
+- No master limiter at this pass — that's `/lp-master-prep`.
+- Reverbs as sends, not inserts (except creative use).
+- Mono/phase verification required (multi-mic drums, doubled DI/amp).
+- Subtractive before additive — don't EQ-boost what hasn't been cleaned.
+- Snapshot before destructive bus moves.
 
-### 6. Reference A/B
-Run `scripts/reference_compare.py rough_mix.wav reference.wav`. Report tonal tilt delta:
-- Low (20–120 Hz)
-- Low-mid (120–400 Hz)
-- Mid (400 Hz – 2 kHz)
-- High-mid (2–8 kHz)
-- Air (8–20 kHz)
+### Reference delta
+Run `scripts/reference_compare.py` on a static-mix bounce vs. references. Report 5-band tonal tilt, dynamics, stereo deltas. Adjust mix moves — but don't chase reference verbatim; different songs have different signatures.
 
-Adjust mix moves accordingly. Do not chase reference tonal balance blindly — different songs have different tonal signatures — but use it as a sanity check.
-
-### 7. Render snapshot
-Bounce `STATIC_MIX_v1.wav` (full mix, no master limiter, peak around −6 dBFS) for archival before automation pass.
+### Next pass
+"Bounce `STATIC_MIX_v1.wav` (no master limiter, peak ~−6 dBFS). Move to `/lp-automation`."
 
 ## Rules
 

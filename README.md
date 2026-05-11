@@ -16,15 +16,49 @@ This is not a button-pressing automation tool. It is a **judgment layer**. The v
 - Not blind computer-use clicking. Destructive mix/master moves never run on a screenshot guess.
 - Not an "AI mixing preset" generator. It will refuse to master a bad mix and refuse to mix a bad arrangement.
 
-## Architecture
+## Architecture — three products in one repo
+
+The repo is **deliberately split into three layers**. They must not blur.
+
+1. **Judgment layer (markdown is the product).** Skills, agents, commands. This is what the plugin actually is.
+2. **Analysis layer (Python is support infrastructure).** `scripts/` runs offline on bounces. It's evidence for the judgment layer, not a substitute.
+3. **Control layer (a spec boundary, not a capability).** `mcp/logic_control_spec.md` defines typed verbs for a future local MCP server. **It is not implemented.** The plugin will not pretend to "run Logic" until that server exists.
 
 | Layer | Status | What it does |
 |---|---|---|
-| Judgment & knowledge (skills, agents) | shipping | Producer/editor/mix/master/A&R personas, genre targets, source-first philosophy |
+| Judgment & knowledge (skills, agents, commands) | shipping | Producer/editor/mix/master/A&R personas, genre targets, source-first philosophy |
 | Audio analysis (scripts) | shipping | LUFS, true peak, tonal tilt, dynamic range, reference comparison |
 | MCP control plane (`mcp/logic_control_spec.md`) | spec only | Typed verbs for future local Logic control |
-| Supported plugin UI control | spec only | Profiles for Waves Tune RT, Vocal Rider, R-Vox, CLA-76, SSL EV2, Antares Auto-Tune Pro |
+| Supported plugin UI control (`skills/supported-plugin-ui-control/`) | spec only, **quarantined** | Allowlist-only profiles for specific Waves/Antares plugins. Not generic plugin control. |
 | Logic AppleScript inspection | minor helper | Reads only what Logic actually exposes |
+
+### Supported-plugin UI control is quarantined
+
+This is explicit and non-negotiable: the supported-plugin UI control layer is **its own quarantined product** with its own allowlist, validation logic, and failure modes. Read it in `skills/supported-plugin-ui-control/SKILL.md`. The plugin can advise on any plugin chain, but it can **only directly interact with these whitelisted plugin UIs under controlled conditions**:
+
+- Waves Tune Real-Time
+- Waves Vocal Rider
+- Waves R-Vox
+- Waves CLA-76
+- Waves SSL EV2
+- Antares Auto-Tune Pro
+
+Anything outside this list is advisory only. The MCP server (when built) enforces the allowlist independently of Claude — even if Claude asks for an out-of-profile action, the server refuses.
+
+## Standard output structure
+
+Every `/lp-*` command produces a response using these six section headings, in order, named exactly as shown. This is operational consistency — without it, output quality drifts across commands.
+
+| Section | What goes here |
+|---|---|
+| **Diagnosis** | What was observed. Specific, evidence-grounded. Bar/beat or timecode where possible. |
+| **Root cause** | Which layer the issue lives in — **songwriting / arrangement / performance / recording / mix / master**. Not "the vibe is off." |
+| **Exact moves** | The specific actions to take. Plugin, parameter, value, target track, location. Ranked by leverage. |
+| **Risk notes** | What could go wrong. What to listen for. Reversibility path. What NOT to do. |
+| **Reference delta** | Where the work currently sits against named commercial references. Tonal/dynamic/stereo deltas at matched loudness. "N/A" if references are not in scope for this pass. |
+| **Next pass** | One sentence. The next `/lp-*` command, a halt with reason, or a hand-off to the user. |
+
+Some commands map more naturally to this structure than others (`/lp-reference` essentially IS the reference delta; `/lp-level` is operational rather than diagnostic). Every command's file specifies how its content fills each section.
 
 ## The 7-pass workflow
 

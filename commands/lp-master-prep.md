@@ -15,62 +15,52 @@ Mastering is QC, not magic. **If the mix isn't ready, refuse to master it.** Pre
 4. Check translation: mono sum, car simulation (high-pass + low-pass to approximate car speakers), phone speaker simulation (band-pass ~300–4kHz), earbuds (full range but quieter).
 5. Either produce a master chain plan, or escalate back to mixing.
 
-## Output format
+## Output structure (mandatory)
 
-### 1. Mix readiness gate
+Use the canonical 6-section block. Section names exact. Section order fixed.
 
-Run through this checklist. **If any answer is "no" on a major point, mastering does not proceed — return to mixing.**
+### Diagnosis
+- **Mix readiness gate** (each pass/fail):
+  - Static balance: vocal owns the record, lows controlled, mids clear?
+  - No clipping on any track output or bus?
+  - Mix bus peaks −5 to −3 dBFS, no limiter on mix bus during mixing?
+  - Sub control: no >2 dB peaks below 60 Hz from kick/808 clash?
+  - Mono compatibility verified?
+  - Reference A/B within tolerance (from `/lp-reference`)?
+- **Translation checks**: mono sum, phone-speaker sim (HPF 300 Hz + LPF 4 kHz + soft sat), car sim (HPF 80 + LPF 10k + small bumps 100/3k), earbuds at low SPL.
 
-- [ ] Static balance correct: vocal owns the record? lows controlled? mid clarity intact?
-- [ ] No clipping anywhere on track outputs or buses.
-- [ ] Mix bus peaks around −5 to −3 dBFS (room to master).
-- [ ] Master fader at 0 dB. No limiter on mix bus during mixing.
-- [ ] Sub frequencies under control — no >2 dB peaks below 60 Hz from kick/808 clash.
-- [ ] Mono compatibility verified. Nothing critical disappears.
-- [ ] References A/B passed within tolerance (Pass 5 results).
+### Root cause
+If any gate item fails: name the mix-side layer responsible (mix balance / mix bus level / phase / sub clash / vocal placement / pre-master gain). **Refusal is mandatory** when the gate fails — do not master a broken mix.
 
-If any unchecked: stop. Tell the user exactly what to fix and re-run `/lp-static-mix` or `/lp-automation`.
+### Exact moves
+**If gate passes**: master chain plan, in order:
+1. Console / glue / tape (subtle, optional — pick ONE, not three).
+2. Mix bus EQ — broad shelves and gentle bells only. No surgical EQ at master.
+3. Mix bus compression (optional) — slow, 1.5:1 to 2:1, ~1 dB GR max.
+4. Saturation / soft clipper — recover ~2 dB perceived loudness; stop when transients lose snap.
+5. Limiter — target LUFS-I per release type, ceiling −1.0 dBTP.
 
-### 2. Translation checks
+Loudness target (production targets, not platform normalization):
+- Main competitive: **−10 LUFS-I**.
+- Safer / dynamic alt: **−12 LUFS-I**.
+- Loud preview: **−8.5 to −9 LUFS-I**.
+- Lo-fi: −11 to −13. Country-pop: −10 to −11. Ballad: −12.
 
-Document results on at minimum:
-- **Mono sum**: anything disappear? phase issues?
-- **Phone speaker simulation** (300 Hz HPF + 4 kHz LPF + soft saturation): is the vocal clearly intelligible? Does the song still have identity?
-- **Car simulation** (HPF ~80 Hz, LPF ~10 kHz, slight bump 100 Hz and 3 kHz): how does the low end feel? does the snare/clap punch?
-- **Earbuds** (full range, low SPL): vocal articulation, hat sibilance, sub presence.
+**If gate fails**: list the mix-side fixes required before re-running this pass. No master chain at this point.
 
-If a check fails, mark and recommend mix-side fix (not master-side patch).
+### Risk notes
+- Limiter doing >3 dB GR on peaks = mix too hot, pull mix output, don't push the limiter.
+- True peak ceiling −1.0 dBTP (intersample-aware meter, not sample-peak only).
+- Surgical EQ at master = mix problem. Fix at mix, not master.
+- Stop pushing the clipper when transients lose snap (especially kick + snare).
+- Verify post-chain mono compatibility didn't break.
 
-### 3. Master chain plan
+### Reference delta
+Final loudness-matched A/B against named references **through the full master chain**. Tolerance: ≤2 dB on every band, vocal placement matched. Note any remaining gap.
 
-Build the chain in this order. Less is more — every plugin must justify itself.
-
-1. **Console / glue / tape** (optional): subtle harmonic shaping if mix bus didn't already have it. Pick *one* — not three.
-2. **Mix bus EQ**: tonal tilt corrections only. Broad strokes (shelves, gentle bell at ~200 Hz for mud, +1 air shelf). No surgical EQ at master — that's mix work.
-3. **Mix bus compression** (optional if mix bus already has glue): slow, 1.5:1 to 2:1, ~1 dB GR max, fast release.
-4. **Saturation / clipper**: a soft clipper before the limiter can recover ~2 dB of perceived loudness without obvious distortion. Use sparingly. Stop when transients lose snap.
-5. **Limiter**: target LUFS-I per release type. True peak ceiling −1.0 dBTP.
-
-Genre-aware loudness target:
-- Hip-hop / trap, dark R&B, glossy pop, country-pop crossover (modern): **main = −10 LUFS-I, ceiling −1.0 dBTP**.
-- Loud preview / streaming-aggressive: **−8.5 to −9 LUFS-I**.
-- Dynamic alt / lo-fi / ballad: **−12 LUFS-I**.
-- Override per references — but never sacrifice transient snap for 0.5 dB more loud.
-
-### 4. Master integrity checks
-
-After chain is in place:
-- True peak below ceiling everywhere (intersample peaks measured, not just sample peaks).
-- LUFS-I within ±0.3 dB of target.
-- LRA reasonable for genre (hip-hop 4–7, ballad/dynamic 7–11).
-- Crest factor not crushed beyond reference range.
-- Phase / mono compatibility intact.
-
-### 5. Master output
-
-Bounce as `MASTER_<title>_<date>_<target>.wav`, 24-bit, original session sample rate (44.1 / 48 kHz). Also bounce 16-bit/44.1 dithered copy if delivering CD/legacy.
-
-Save Project Alternative: `MASTERED_<date>`.
+### Next pass
+- "Move to `/lp-export`." (gate passed, chain in place, integrity verified)
+- "Stop. Mix-side fixes required: [list]. Return after addressing."
 
 ## Rules
 

@@ -21,47 +21,43 @@ This is not a polite producer note. This runs the `ar-analyst` agent in confront
 3. If audio is provided, run `scripts/analyze_audio.py` for tonal/dynamic baseline.
 4. Output a one-page verdict. **Do not soften it.** The user asked for the truth.
 
-## Output format
+## Output structure (mandatory)
 
-### Replay value: __ / 10
-One line on what makes you say that number, in their genre context. A 5 in trap is different from a 5 in country-pop.
+Use the canonical 6-section block. Section names exact. Section order fixed.
 
-### Hook
-- Strength: weak / decent / strong / hit.
-- Does the hook lift, or does it just keep going?
-- Is it sticky? Could you sing it after one listen?
-- Specifically what's working or not (melody, lyric, rhythm, vocal stack, drop sound).
+### Diagnosis
+- **Replay value**: __ / 10 in genre context, with one-line reason.
+- **Hook**: weak / decent / strong / hit — with specifics on lift, stickiness, vocal stack, drop sound.
+- **Vocal authority**: ownership vs. performance, tone, character, conviction, intelligibility.
+- **Commercial competitiveness**: **competitive / close / not yet / song-problem**.
 
-### Vocal authority
-- Does this artist sound like they own the record, or are they performing the record?
-- Tone, character, conviction, intelligibility.
-- Is the vocal too clean, too rough, too over-produced, too thin?
+Acknowledge what is working before naming what isn't. Brutal is not the same as unfair.
 
-### Commercial competitiveness
-Against the named references / genre, rate honestly:
-- **Competitive** — could sit next to current radio/streaming hits in genre.
-- **Close** — fixable gap. State exactly what.
-- **Not yet** — significant work needed. Mix won't close the gap.
-- **Song problem** — the issue is songwriting/arrangement/performance, not sound.
+### Root cause
+**The biggest lie the user might be telling themselves.** One sentence. Be specific to this record — not generic. Examples:
+- "Mastering will fix the energy." (It won't.)
+- "Verse 2 is a slow build." (Translation: boring.)
+- "The drums aren't the problem — the vocal performance is dragging."
+- "Your hook is okay but the verse is the single."
 
-### The biggest lie you might be telling yourself
-One sentence. Examples:
-- "You're hoping mastering will fix the energy. It won't."
-- "You're calling Verse 2 'a slow build' because it's actually boring."
-- "The drums aren't the problem. The drums are fine. The vocal performance is dragging."
-- "This song needs to be 30 seconds shorter."
-- "You wrote a great verse and an okay hook. The hook is the single."
+### Exact moves
+**The single biggest fix.** Not three. One. Highest leverage. Specific.
 
-### Single biggest thing to fix
-One specific action, ranked highest leverage. Not three. One.
+### Risk notes
+- The verdict's caveat. What you might be wrong about.
+- What the user knows that you don't (artist intent, label feedback, prior takes).
+- Reminder: name what's working before naming what isn't.
 
-### Verdict
-One of:
-- **Ship after a finish-pass.** It's there. Tighten, master, release.
-- **Finish, but accept the ceiling.** Will be a quality record but not a hit in this form.
-- **Rewrite hook / verse / bridge.** Specify which.
-- **Re-record.** Specify what.
-- **Shelve.** Not every idea finishes. State why, kindly but plainly.
+### Reference delta
+If audio analysis was run via `scripts/analyze_audio.py` or `scripts/reference_compare.py`: headline tonal/dynamic/vocal gap to refs. Otherwise: "N/A — listening-only verdict."
+
+### Next pass
+The verdict, plainly. Pick exactly one:
+- **"Ship after a finish-pass."** It's there. Tighten, master, release.
+- **"Finish, accept the ceiling."** Quality record, not a hit in this form.
+- **"Rewrite hook / verse / bridge — [specific bars]."**
+- **"Re-record [specific]."**
+- **"Shelve. Reason: [specific]."**
 
 ## Rules
 

@@ -38,14 +38,32 @@ Level 3 plus mastering, alt master generation, deliverables export. Requires:
 - Master chain limited to the validated chain from `/lp-master-prep`.
 - No experimentation in this mode — Level 4 only executes a plan that's already been agreed on.
 
-## Behavior
+## Output structure (mandatory)
 
-When you invoke `/lp-level <n>`:
-1. Confirm the level back to the user.
-2. State what's now allowed and forbidden.
-3. From this message onward, every action checks the level before proceeding.
+Use the canonical 6-section block. Section names exact. Section order fixed.
 
-If a tool call would exceed the level, refuse, explain why, and ask the user to either lower the scope of the request or raise the level explicitly.
+This is an operational command rather than a diagnostic one — some sections are short or marked N/A.
+
+### Diagnosis
+The new active level (post-change). What's now allowed and what's now forbidden, drawn from the level's spec above.
+
+### Root cause
+The change is user-initiated. Restate the user's stated intent for the session log ("user requested Level 3 to apply track renames and color coding via supported channels"). If no reason stated, mark "user-set; no rationale captured."
+
+### Exact moves
+The specific actions Claude will now perform without further escalation at this level, plus the specific actions that still require explicit confirmation (Level 4 master print, any out-of-allowlist plugin action, etc.).
+
+### Risk notes
+- Level 3+ requires Project Alternative snapshot, change logs, and window/focus validation before any UI control action.
+- Level 4 only executes pre-agreed plans — no experimentation in this mode.
+- The level defaults to **2** on session restart — authority does not silently persist across days.
+- Raising the level does not retroactively authorize past actions in the session.
+
+### Reference delta
+**N/A.** Not applicable to this command.
+
+### Next pass
+"Continue with [next most-likely command for the user's current pass position]." Or: "Awaiting next instruction."
 
 ## State
 

@@ -64,30 +64,46 @@ Each stem printed with mix-level processing intact, but **without** the master c
 
 File naming: `<Artist> - <Title> - STEM 01 DRUMS.wav`, etc., 24-bit.
 
-## Delivery manifest
+## Output structure (mandatory)
 
-Output a final manifest in this format:
+Use the canonical 6-section block. Section names exact. Section order fixed.
 
+### Diagnosis
+- Confirm `/lp-master-prep` readiness pass.
+- Confirm `MASTERED_<date>` Project Alternative exists.
+- Inventory of required deliverables (full set or subset per release type).
+
+### Root cause
+Generally **N/A** at this pass. Exception: if a deliverable verification fails (instrumental has vocal bleed, stems don't sum, master clips on intersample peaks), name the layer here.
+
+### Exact moves
+Per-deliverable bounce plan. For each:
+- File name (`<Artist> - <Title> (Role).wav`).
+- Format (24-bit, session sample rate, stereo).
+- Source state (tracks muted/soloed, buses active/bypassed).
+- Target loudness (LUFS-I and dBTP) or "unmastered" (acapella, stems).
+- Verification step (listen first 30s + last 30s, run `scripts/lufs_check.py`).
+
+Deliverable set default: Main Master, Streaming-Safe Master (if main is hot), Instrumental, Acapella, TV/Performance Track, Clean (if explicit), 8 Stems (Drums / Bass / Music / Lead Vocal / Backing Vocals / Vocal FX / Music FX / [optional]).
+
+### Risk notes
+- **Instrumental**: verify zero vocal residue (vocal verb on music bus is a common leak).
+- **Acapella**: verify zero music bleed (drum room mics often leak).
+- **Stems**: must sum to mix within 0.2 dB. Bounce by soloing, not muting (mute leaves verb sends).
+- **Stem headroom**: peak ≤ −6 dBFS (label/sync re-masters).
+- **Naming**: no `final_v3_final.wav`. Consistent naming wins jobs.
+
+### Reference delta
+**N/A.** References are no longer the gate at delivery — final master integrity is.
+
+### Next pass
+Final manifest (one printed block):
 ```
-TITLE: <title>
-ARTIST: <artist>
-SESSION DATE: <date>
-GENRE: <genre>
-KEY: <key> / TEMPO: <bpm>
-
-DELIVERABLES:
-- Master (Main):       LUFS-I -10.0  dBTP -1.0  file ✓
-- Master (Streaming):  LUFS-I -12.0  dBTP -1.0  file ✓
-- Instrumental:        LUFS-I -10.1  dBTP -1.0  file ✓ vocal residue: none
-- Acapella:            unmastered                file ✓ music bleed: none
-- TV Track:            LUFS-I -10.0  dBTP -1.0  file ✓
-- Clean:               n/a or LUFS-I -10.0       file ✓ edits logged
-- Stems (8):                                     bundle ✓ sum-check: passes within 0.2 dB
-
-REFERENCES USED: <ref1>, <ref2>, <ref3>
-A/B VERDICT: <competitive / close / song-strong-mix-strong>
-NOTES: <any caveats or known compromises>
+TITLE / ARTIST / SESSION DATE / GENRE / KEY / TEMPO
+DELIVERABLES (file ✓ + LUFS-I/dBTP measurement per file)
+REFERENCES USED, A/B VERDICT, NOTES
 ```
+Then: "Deliverables complete. Archive session. Move to release / pitch."
 
 ## Rules
 

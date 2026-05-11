@@ -7,6 +7,14 @@ description: Use only for the explicit allowlist of supported Waves and Antares 
 
 A tightly scoped execution layer for selected third-party plugins where Logic does not expose programmatic parameter control. **This is not universal plugin control.** Every supported plugin has an explicit profile of allowed actions, validation gates, and failure modes.
 
+## This skill is quarantined
+
+This skill exists separately from `logic-pro-operations` on purpose. Plugin UI control logic must never bleed into general Logic operations. The honest framing this plugin always uses:
+
+> "I can advise on any plugin chain or signal-flow choice. I can **only directly interact** with these whitelisted plugin UIs, and only under controlled conditions."
+
+If a request involves a plugin not in the allowlist, the plugin remains **advisory only**. No UI interaction. No screenshot-guessing. No "the slider is probably about here." Refuse the action, recommend the parameter changes in writing, and leave execution to the user.
+
 ## Why this exists
 
 Some processors are routinely used in modern records (Waves Tune Real-Time, Antares Auto-Tune Pro, Waves Vocal Rider, CLA-76, R-Vox, SSL EV2) but cannot be controlled via Logic's automation or any AppleScript surface. For records that depend on these tools, the only path to assisted execution is **driving the plugin's visible UI like a careful human operator** — but only for known controls, under strict safeguards.
