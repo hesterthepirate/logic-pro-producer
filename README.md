@@ -1,5 +1,13 @@
 # logic-pro-producer
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-d97757)](https://docs.claude.com/en/docs/claude-code)
+[![Platform: macOS](https://img.shields.io/badge/platform-macOS-lightgrey)](https://www.apple.com/macos)
+[![Logic Pro](https://img.shields.io/badge/Logic_Pro-10.7.4-black?logo=apple)](https://www.apple.com/logic-pro/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
+[![Status: Active](https://img.shields.io/badge/status-active-success)](#)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#)
+
 A Claude Code plugin that turns Claude into a disciplined producer, mix engineer, mastering QC, and brutally honest A&R for records made in Logic Pro 10.7.4.
 
 This is not a button-pressing automation tool. It is a **judgment layer**. The value is in hearing the problem, diagnosing it, comparing against real references, recommending exact moves, and telling the truth when the song or the recording is the issue.
